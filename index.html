@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f6f1" />
+    <meta
+      name="description"
+      content="Meet the local guides who bring the world's most fascinating places to life."
+    />
+    <title>Local Lens — See a place differently</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23e36a42'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-size='21' fill='white'%3EL%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Local Lens home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>local<span class="brand-light">lens</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Open navigation</span>
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#guides">Explore guides</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#become-a-guide">Become a guide</a>
+      </nav>
+      <a class="header-cta" href="#guides">Find your guide <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> TRAVEL, A LITTLE CLOSER</p>
+          <h1>See a place<br />through <em>local eyes.</em></h1>
+          <p class="hero-description">
+            Skip the usual itinerary. Meet the people who call a place home, and discover the
+            stories you won't find on a map.
+          </p>
+          <form class="search-panel" id="search-form">
+            <label class="search-field">
+              <span class="field-icon" aria-hidden="true">⌖</span>
+              <span class="field-content">
+                <span class="field-label">Where to?</span>
+                <input id="destination" name="destination" type="search" placeholder="Try Kyoto, Japan" />
+              </span>
+            </label>
+            <span class="search-divider" aria-hidden="true"></span>
+            <label class="search-field category-field">
+              <span class="field-icon category-icon" aria-hidden="true">✳</span>
+              <span class="field-content">
+                <span class="field-label">Your kind of thing</span>
+                <select id="interest" name="interest">
+                  <option value="">Anything you love</option>
+                  <option value="Food & markets">Food & markets</option>
+                  <option value="History & culture">History & culture</option>
+                  <option value="Art & hidden gems">Art & hidden gems</option>
+                  <option value="Outdoors & nature">Outdoors & nature</option>
+                </select>
+              </span>
+            </label>
+            <button class="search-button" type="submit" aria-label="Search guides">
+              <span aria-hidden="true">⌕</span><span class="search-button-text">Find a guide</span>
+            </button>
+          </form>
+          <div class="hero-note">
+            <div class="avatar-stack" aria-hidden="true">
+              <img src="art/guide-mei.svg" alt="" />
+              <img src="art/guide-rui.svg" alt="" />
+              <img src="art/guide-sofia.svg" alt="" />
+            </div>
+            <p><strong>2,400+ curious travelers</strong><br />found their local storyteller</p>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img
+            class="hero-image"
+            src="art/coast.svg"
+            alt="Colorful seaside village on the Italian coast"
+          />
+          <div class="photo-caption">
+            <span class="caption-pin" aria-hidden="true">⌖</span>
+            <span><strong>Cinque Terre, Italy</strong><br />A favorite with our travelers</span>
+          </div>
+          <div class="floating-note">
+            <span class="note-sparkle" aria-hidden="true">✳</span>
+            <span>Small groups.<br /><strong>Big stories.</strong></span>
+          </div>
+          <span class="visual-index" aria-hidden="true">01 / 04</span>
+        </div>
+        <span class="hero-side-note" aria-hidden="true">THE WORLD, UP CLOSE</span>
+      </section>
+
+      <section class="guide-section" id="guides">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> GOOD PEOPLE, GREAT PLACES</p>
+            <h2>Meet your kind<br class="mobile-break" /> of local.</h2>
+          </div>
+          <a class="text-link" href="#guides">Explore all guides <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="guide-toolbar">
+          <p id="results-label">A few local favorites <span aria-hidden="true">✳</span></p>
+          <div class="quick-filters" aria-label="Popular destinations">
+            <button class="filter-chip is-active" type="button" data-destination="">All places</button>
+            <button class="filter-chip" type="button" data-destination="Kyoto">Kyoto</button>
+            <button class="filter-chip" type="button" data-destination="Lisbon">Lisbon</button>
+            <button class="filter-chip" type="button" data-destination="Mexico City">Mexico City</button>
+          </div>
+        </div>
+        <div class="guide-grid" id="guide-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>
+          No guides found just yet. Try another destination or interest.
+        </p>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="how-intro">
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> EASY AS A CONVERSATION</p>
+          <h2>Good trips start<br />with a <em>good local.</em></h2>
+          <p>Less planning, more feeling like you belong. That's the whole idea.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">01</span>
+            <span class="step-icon" aria-hidden="true">⌕</span>
+            <h3>Find your person</h3>
+            <p>Search a destination or the kind of day you want. Browse real locals and their passions.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">02</span>
+            <span class="step-icon" aria-hidden="true">✉</span>
+            <h3>Make it yours</h3>
+            <p>Tell your guide what you're curious about. They'll shape a day around you, not a checklist.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">03</span>
+            <span class="step-icon" aria-hidden="true">↗</span>
+            <h3>Go a little deeper</h3>
+            <p>Meet up, wander, taste, ask questions. Leave with a story that belongs to you.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="guide-cta" id="become-a-guide">
+        <div class="cta-decoration" aria-hidden="true">✳</div>
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR CITY, YOUR STORY</p>
+          <h2>Know a place by heart?</h2>
+          <p>Turn your local knowledge into someone's favorite day.</p>
+        </div>
+        <a class="cta-button" href="mailto:hello@locallens.example?subject=I'd%20love%20to%20become%20a%20guide">
+          Share your world <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>local<span class="brand-light">lens</span></span>
+      </a>
+      <p>Made for the joy of getting to know a place.</p>
+      <span class="footer-copyright">© 2026 Local Lens</span>
+    </footer>
+
+    <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+      <div id="booking-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> MAKE IT A LOCAL DAY</p>
+        <h2 id="dialog-title">Let's start a conversation.</h2>
+        <p class="dialog-guide-name" id="dialog-guide-name"></p>
+        <form id="booking-form">
+          <label>Your name<input name="name" autocomplete="name" required placeholder="How should we call you?" /></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com" /></label>
+          <label>When are you visiting?<input name="date" type="date" required /></label>
+          <label>What are you curious about?<textarea name="note" rows="3" placeholder="A food market, a neighborhood walk, local history..."></textarea></label>
+          <button class="search-button dialog-submit" type="submit">Send an inquiry <span aria-hidden="true">↗</span></button>
+          <p class="form-footnote">No payment now — your guide will get back to you to plan the details.</p>
+        </form>
+      </div>
+      <div class="booking-success" id="booking-success" hidden>
+        <span class="success-mark" aria-hidden="true">✓</span>
+        <p class="eyebrow">MESSAGE READY</p>
+        <h2>You're one step closer.</h2>
+        <p>Your inquiry has been noted. In a live booking experience, your guide would be in touch shortly.</p>
+        <button class="cta-button success-close" type="button">Lovely, thanks</button>
+      </div>
+    </dialog>
+  </body>
+</html>
